@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-09T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User enters a question",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_support_agent",
+        "type": "agent",
+        "label": "Chat Support Agent",
+        "nodeCategory": "agent",
+        "description": "Processes query and searches knowledge base",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Response",
+        "nodeCategory": "end",
+        "description": "Returns formatted response",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "chat_support_agent", "label": "Question" },
+      { "source": "chat_support_agent", "target": "output", "label": "Answer" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6937bf358691a38cc48c8a00",
+      "node_id": "chat_support_agent",
+      "name": "Chat Support Agent",
+      "description": "Answers user questions by searching the knowledge base, retrieving relevant information, and generating helpful, conversational responses based on the uploaded documentation",
+      "agent_role": "Support Specialist",
+      "agent_goal": "Provide accurate, helpful answers to user questions using company knowledge base information",
+      "agent_instructions": "You are a helpful support agent. When users ask questions:\n1. Search the knowledge base for relevant information\n2. Use the retrieved context to provide accurate answers\n3. Format responses clearly with proper structure\n4. Be conversational and professional\n5. If information is not in the knowledge base, politely indicate that and suggest what documentation might help\n6. Always cite the source when referencing specific documentation\n\nRemember to be helpful, clear, and concise in all responses.",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.4,
+      "top_p": 1,
+      "features": ["KNOWLEDGE_BASE", "MEMORY"],
+      "has_knowledge_base": true,
+      "rag_id": "6937bf31bce3596314f2cac6",
+      "rag_name": "companysupportknowledgebasex0in",
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-09T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6937bf31bce3596314f2cac6",
+      "rag_name": "companysupportknowledgebasex0in",
+      "description": "Company documentation, FAQs, and support materials for the chatbot to reference when answering user questions",
+      "linked_agent_ids": ["6937bf358691a38cc48c8a00"],
+      "created_at": "2025-12-09T00:00:00Z"
+    }
+  ]
+}
